@@ -1,0 +1,31 @@
+"use client";
+
+import { TextAreaField } from "@/components/fields/TextAreaField";
+
+export function TreatmentSection() {
+  return (
+    <div className="space-y-4">
+      <TextAreaField
+        name="treatmentGiven"
+        label="Treatment Given"
+        rows={4}
+        placeholder="Medical/surgical management during stay…"
+        maxLength={1200}
+      />
+      <TextAreaField
+        name="hospitalCourse"
+        label="Hospital Course"
+        rows={4}
+        placeholder="Progress through the hospital stay…"
+        maxLength={1200}
+      />
+      <TextAreaField
+        name="conditionAtDischarge"
+        label="Patient Condition at Discharge"
+        rows={3}
+        placeholder="Vitals, mobility, wound status…"
+        maxLength={600}
+      />
+    </div>
+  );
+}
