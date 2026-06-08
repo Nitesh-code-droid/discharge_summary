@@ -75,6 +75,9 @@ export function ReportPreview() {
           <h1 className="text-xl font-extrabold tracking-tight text-sky-800">
             VELS Medical College &amp; Hospital
           </h1>
+          <p className="text-[12px] font-semibold uppercase tracking-[0.15em] text-sky-700">
+            General Surgery Department
+          </p>
           <p className="text-[10px] report-muted">
             Velan Nagar, P.V. Vaithiyalingam Road, Pallavaram, Chennai – 600117
           </p>

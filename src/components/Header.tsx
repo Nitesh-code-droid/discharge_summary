@@ -42,6 +42,9 @@ export function Header() {
               <h1 className="text-base font-bold tracking-tight sm:text-lg">
                 VELS Medical College &amp; Hospital
               </h1>
+              <span className="hidden text-[11px] font-semibold uppercase tracking-wide text-sky-600 sm:inline">
+                General Surgery Department
+              </span>
               <motion.span
                 animate={{ scale: [1, 1.18, 1] }}
                 transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
