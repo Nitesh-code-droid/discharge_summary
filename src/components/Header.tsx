@@ -19,15 +19,23 @@ export function Header() {
           initial={{ scale: 0.6, rotate: -12, opacity: 0 }}
           animate={{ scale: 1, rotate: 0, opacity: 1 }}
           transition={{ delay: 0.15, type: "spring", stiffness: 260, damping: 18 }}
-          className="flex h-20 w-auto max-w-[260px] items-center justify-center rounded-xl bg-white px-2 py-1 ring-1 ring-sky-200 dark:ring-sky-900"
+          className="flex h-12 w-12 sm:h-20 sm:w-auto sm:max-w-[260px] items-center justify-center rounded-lg sm:rounded-xl bg-white p-1 sm:px-2 sm:py-1 ring-1 ring-sky-200 dark:ring-sky-900"
         >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logo_Small.jpeg"
+            alt="VELS Medical College & Hospital logo"
+            width={64}
+            height={64}
+            className="block sm:hidden h-full w-auto rounded-md object-contain"
+          />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/logo.png"
             alt="VELS Medical College & Hospital logo"
             width={480}
             height={64}
-            className="h-full w-auto rounded-lg object-contain"
+            className="hidden sm:block h-full w-auto rounded-lg object-contain"
           />
         </motion.div>
 

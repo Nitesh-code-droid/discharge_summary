@@ -11,7 +11,7 @@ export function FollowUpSection() {
         label="Discharge Advice"
         rows={3}
         placeholder="Diet, activity, wound care advice…"
-        maxLength={800}
+        maxLength={2000}
       />
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <TextField name="reviewDate" label="Review Date" type="date" />
@@ -21,7 +21,7 @@ export function FollowUpSection() {
         label="Follow Up Instructions"
         rows={4}
         placeholder="When and where to review, warning signs to report…"
-        maxLength={1000}
+        maxLength={2500}
       />
     </div>
   );

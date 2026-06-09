@@ -8,11 +8,11 @@ import type { DischargeData } from "@/lib/schema";
 
 function Field({ label, value }: { label: string; value?: string }) {
   return (
-    <div className="flex flex-col">
-      <span className="text-[9px] font-semibold uppercase tracking-wider report-muted">
+    <div className="flex flex-col min-w-0">
+      <span className="text-[10px] font-bold uppercase tracking-wider text-sky-800/80">
         {label}
       </span>
-      <span className="text-[11px] font-medium">{orDash(value)}</span>
+      <span className="mt-0.5 text-[13px] font-semibold text-slate-800 break-words">{orDash(value)}</span>
     </div>
   );
 }
@@ -28,16 +28,16 @@ function Block({
 }) {
   const hasValue = value !== undefined ? value.trim().length > 0 : true;
   return (
-    <section className="mt-3">
-      <h3 className="mb-1 border-l-[3px] border-sky-600 pl-2 text-[10px] font-bold uppercase tracking-wider report-accent">
+    <section className="mt-5">
+      <h3 className="mb-1.5 border-l-[3.5px] border-sky-600 pl-2.5 text-[11px] font-display font-bold uppercase tracking-wider text-sky-950">
         {title}
       </h3>
-      <div className="whitespace-pre-line pl-2 text-[11px] leading-relaxed">
+      <div className="whitespace-pre-line pl-3.5 text-[13px] leading-relaxed text-slate-700 break-words">
         {value !== undefined ? (
           hasValue ? (
             value
           ) : (
-            <span className="report-muted italic">—</span>
+            <span className="report-muted italic text-[12px]">—</span>
           )
         ) : (
           children
@@ -63,39 +63,49 @@ export function ReportPreview() {
   return (
     <div
       id="report-print-area"
-      className="report-sheet mx-auto w-full max-w-[794px] rounded-sm p-8 text-[11px] shadow-soft"
+      className="report-sheet mx-auto w-full max-w-[794px] rounded-lg p-10 text-[13px] shadow-soft border border-slate-100/50 break-words"
       style={{ minHeight: "1123px" }}
     >
       {/* Hospital Header */}
-      <header className="flex items-center gap-4 border-b-2 border-sky-700 pb-3">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/logo.png"
-          alt="VELS Medical College & Hospital logo"
-          width={112}
-          height={112}
-          className="size-28 shrink-0 object-contain"
-        />
+      <header className="flex items-center gap-5 border-b-[3px] border-sky-800 pb-4">
+        {/* Crest Logo — framed professionally */}
+        <div className="flex size-20 shrink-0 items-center justify-center rounded-xl bg-slate-50 p-2 ring-1 ring-slate-200/60 shadow-sm">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logo_Small.jpeg"
+            alt="VELS Medical College & Hospital logo"
+            width={80}
+            height={80}
+            className="h-full w-full rounded-lg object-contain"
+          />
+        </div>
+
+        {/* Hospital Details */}
         <div className="flex-1 text-center">
-          <h1 className="text-xl font-extrabold tracking-tight text-sky-800">
-            VELS Medical College &amp; Hospital
+          <h1 className="font-display text-2xl font-black tracking-tight text-sky-900 leading-none">
+            VELS MEDICAL COLLEGE &amp; HOSPITAL
           </h1>
-          <p className="text-[12px] font-bold uppercase tracking-[0.15em] text-sky-700">
+          <p className="mt-1.5 font-display text-[13px] font-bold uppercase tracking-[0.12em] text-sky-700">
             General Surgery Department
           </p>
-          <p className="text-[10px] report-muted">
-           Manjankaranai, Uthukottai taluk, Tiruvallur district - 601102
-          </p>
-          <p className="mt-0.5 text-[12px] font-semibold uppercase tracking-[0.2em] text-sky-700">
-            Discharge Summary
+          <p className="mt-0.5 text-[11px] font-medium text-slate-500">
+            Manjankaranai, Uthukottai taluk, Tiruvallur district - 601102
           </p>
         </div>
-        {/* Spacer to keep the title block visually centred */}
-        <div className="size-28 shrink-0" aria-hidden />
+
+        {/* Spacer to keep title centered */}
+        <div className="size-20 shrink-0" aria-hidden />
       </header>
 
-      {/* Patient Details Table */}
-      <div className="mt-3 grid grid-cols-4 gap-x-4 gap-y-2 rounded-md border border-slate-300 bg-slate-50/70 p-3">
+      {/* Styled Document Type Badge */}
+      <div className="mt-5 text-center">
+        <span className="inline-block rounded-full bg-sky-50 px-5 py-1 text-[11.5px] font-display font-extrabold uppercase tracking-[0.25em] text-sky-900 ring-1 ring-sky-100/80">
+          Discharge Summary
+        </span>
+      </div>
+
+      {/* Patient Details Box */}
+      <div className="mt-5 grid grid-cols-4 gap-x-6 gap-y-3.5 rounded-xl border border-slate-200 bg-slate-50/40 p-4.5 shadow-[inset_0_1px_2px_rgba(0,0,0,0.015)]">
         <Field label="Patient Name" value={d.patientName} />
         <Field label="Age / Sex" value={d.age} />
         <Field label="Gender" value={d.gender} />
@@ -114,47 +124,47 @@ export function ReportPreview() {
       <Block title="Final Diagnosis" value={d.finalDiagnosis} />
       <Block title="Surgical Procedure" value={d.surgicalProcedure} />
       <Block title="Operative Procedure (if any)" value={d.operativeProcedure} />
-      <Block title="Brief History & Findings" value={d.history} />
+      <Block title="Brief History &amp; Findings" value={d.history} />
       <Block title="Investigations" value={d.investigations} />
       <Block title="Treatment Given" value={d.treatmentGiven} />
       <Block title="Hospital Course" value={d.hospitalCourse} />
       <Block title="Condition at Discharge" value={d.conditionAtDischarge} />
 
       {/* Medication Table */}
-      <section className="mt-3">
-        <h3 className="mb-1 border-l-[3px] border-sky-600 pl-2 text-[10px] font-bold uppercase tracking-wider report-accent">
+      <section className="mt-5">
+        <h3 className="mb-2.5 border-l-[3.5px] border-sky-600 pl-2.5 text-[11px] font-display font-bold uppercase tracking-wider text-sky-950">
           Medications on Discharge
         </h3>
-        <table className="w-full text-[10px]">
+        <table className="w-full text-[12px] border-collapse">
           <thead>
-            <tr className="bg-sky-700 text-left text-white">
-              <th className="border border-sky-800 px-2 py-1 font-semibold">#</th>
-              <th className="border border-sky-800 px-2 py-1 font-semibold">Medication</th>
-              <th className="border border-sky-800 px-2 py-1 font-semibold">Route</th>
-              <th className="border border-sky-800 px-2 py-1 font-semibold">Dosage</th>
-              <th className="border border-sky-800 px-2 py-1 font-semibold">Frequency</th>
-              <th className="border border-sky-800 px-2 py-1 font-semibold">Notes</th>
+            <tr className="border-y border-slate-200 bg-slate-50/70 text-left font-display text-[10.5px] font-bold uppercase tracking-wider text-sky-900">
+              <th className="px-3 py-2 font-semibold">#</th>
+              <th className="px-3 py-2 font-semibold">Medication</th>
+              <th className="px-3 py-2 font-semibold">Route</th>
+              <th className="px-3 py-2 font-semibold">Dosage</th>
+              <th className="px-3 py-2 font-semibold">Frequency</th>
+              <th className="px-3 py-2 font-semibold">Notes</th>
             </tr>
           </thead>
           <tbody>
             {meds.length > 0 ? (
               meds.map((m, i) => (
-                <tr key={i} className={i % 2 ? "bg-slate-50" : "bg-white"}>
-                  <td className="border border-slate-300 px-2 py-1">{i + 1}</td>
-                  <td className="border border-slate-300 px-2 py-1 font-medium">
+                <tr key={i} className="border-b border-slate-100 hover:bg-slate-50/30 transition-colors">
+                  <td className="px-3 py-2.5 text-slate-400 font-medium break-words">{i + 1}</td>
+                  <td className="px-3 py-2.5 font-bold text-slate-800 break-words">
                     {orDash(m.name)}
                   </td>
-                  <td className="border border-slate-300 px-2 py-1">{orDash(m.route)}</td>
-                  <td className="border border-slate-300 px-2 py-1">{orDash(m.dosage)}</td>
-                  <td className="border border-slate-300 px-2 py-1">{orDash(m.frequency)}</td>
-                  <td className="border border-slate-300 px-2 py-1">{orDash(m.notes)}</td>
+                  <td className="px-3 py-2.5 text-slate-600 break-words">{orDash(m.route)}</td>
+                  <td className="px-3 py-2.5 text-slate-600 break-words">{orDash(m.dosage)}</td>
+                  <td className="px-3 py-2.5 text-slate-600 break-words">{orDash(m.frequency)}</td>
+                  <td className="px-3 py-2.5 text-slate-500 font-medium break-words">{orDash(m.notes)}</td>
                 </tr>
               ))
             ) : (
               <tr>
                 <td
                   colSpan={6}
-                  className="border border-slate-300 px-2 py-3 text-center report-muted italic"
+                  className="border-b border-slate-100 px-3 py-4 text-center text-[12px] report-muted italic"
                 >
                   No medications listed.
                 </td>
@@ -167,37 +177,38 @@ export function ReportPreview() {
       {/* Advice */}
       <Block title="Discharge Advice" value={d.dischargeAdvice} />
       <Block title="Follow Up" >
-        <p>
-          <span className="font-semibold">Review Date: </span>
+        <p className="text-slate-700">
+          <span className="font-bold text-slate-900">Review Date: </span>
           {formatDate(d.reviewDate)}
         </p>
-        <p className="mt-1 whitespace-pre-line">{orDash(d.followUpInstructions)}</p>
+        <p className="mt-1.5 whitespace-pre-line text-slate-600 font-medium">{orDash(d.followUpInstructions)}</p>
       </Block>
 
       {/* Signatures — three authorised doctors */}
-      <div className="mt-10 grid grid-cols-3 gap-4">
+      <div className="mt-12 grid grid-cols-3 gap-6">
         {signingDoctors.map((doc, i) => (
           <div key={i} className="text-center">
-            <div className="h-10 border-b border-slate-400" />
-            <p className="mt-1 text-[11px] font-semibold">{orDash(doc.name)}</p>
-            <p className="text-[9px] report-muted">
+            <div className="h-10 border-b border-slate-300" />
+            <p className="mt-2 font-display text-[12.5px] font-bold text-slate-800">{orDash(doc.name)}</p>
+            <p className="mt-0.5 text-[10px] font-medium text-slate-400 uppercase tracking-wider">
               Reg. No: {orDash(doc.regNo)}
             </p>
           </div>
         ))}
       </div>
 
-      <div className="mt-4 text-[10px] report-muted">
-        <p>This is a computer-generated discharge summary.</p>
-        <p>Generated on {formatDate(new Date().toISOString())}.</p>
+      {/* Info notice line */}
+      <div className="mt-8 border-t border-slate-100 pt-3 text-[10.5px] report-muted flex justify-between items-center italic">
+        <span>This is a computer-generated discharge summary.</span>
+        <span>Generated on {formatDate(new Date().toISOString())}</span>
       </div>
 
       {/* Emergency Footer */}
-      <footer className="mt-6 flex items-center justify-center gap-2 rounded-md bg-sky-700 px-3 py-2 text-[10px] font-medium text-white">
-        <Phone className="size-3.5" />
+      <footer className="mt-6 flex items-center justify-center gap-2 rounded-xl bg-sky-700 px-4 py-2.5 text-[11px] font-semibold text-white shadow-sm">
+        <Phone className="size-4 shrink-0 text-sky-200" />
         <span>
-          Emergency / Casualty: <strong>044-2266 2222</strong> · Available 24×7 ·
-          For appointments call 044-2266 1111
+          Emergency / Casualty: <strong className="text-sky-100">044-2266 2222</strong> · Available 24×7 ·
+          For appointments call <strong className="text-sky-100">044-2266 1111</strong>
         </span>
       </footer>
     </div>

@@ -10,6 +10,21 @@ import { Select } from "@/components/ui/select";
 import { emptyMedication, type DischargeData } from "@/lib/schema";
 
 const ROUTES = ["Oral", "IV", "IM", "SC", "Topical", "Inhalation", "Rectal"];
+const FREQUENCIES = [
+  "1-1-1",
+  "1-0-1",
+  "0-1-1",
+  "1-0-0",
+  "0-0-1",
+  "0-1-0",
+  "1-1-0",
+  "1-1-1-1",
+  "SOS",
+  "PRN",
+  "STAT",
+  "Alternate days",
+  "Once weekly",
+];
 
 export function MedicationsSection() {
   const { control, register } = useFormContext<DischargeData>();
@@ -64,11 +79,18 @@ export function MedicationsSection() {
                 placeholder="625 mg"
                 {...register(`medications.${index}.dosage` as const)}
               />
-              <Input
+              <Select
                 aria-label={`Medication ${index + 1} frequency`}
-                placeholder="1-0-1"
                 {...register(`medications.${index}.frequency` as const)}
-              />
+                defaultValue=""
+              >
+                <option value="">—</option>
+                {FREQUENCIES.map((f) => (
+                  <option key={f} value={f}>
+                    {f}
+                  </option>
+                ))}
+              </Select>
               <Input
                 aria-label={`Medication ${index + 1} notes`}
                 placeholder="After food, 5 days"

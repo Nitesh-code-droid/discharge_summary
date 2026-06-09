@@ -128,14 +128,15 @@
 
 /* The report sheet renders with print colors regardless of theme */
 .report-sheet {
-  color: #000000;
+  color: #0f172a; /* Soft, premium slate 900 instead of harsh pure black */
   background: #ffffff;
+  font-family: var(--font-sans), system-ui, sans-serif;
 }
 .report-sheet .report-muted {
-  color: #4b5563;
+  color: #475569; /* Slate 600 for secondary text */
 }
 .report-sheet .report-accent {
-  color: #000000;
+  color: #0f172a;
 }
 .report-sheet table {
   border-collapse: collapse;
