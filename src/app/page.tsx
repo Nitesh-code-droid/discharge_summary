@@ -11,6 +11,7 @@ import {
   Activity,
   Pill,
   CalendarCheck,
+  Stamp,
 } from "lucide-react";
 
 import { Header } from "@/components/Header";
@@ -24,6 +25,7 @@ import { MedicalInfoSection } from "@/components/sections/MedicalInfoSection";
 import { TreatmentSection } from "@/components/sections/TreatmentSection";
 import { MedicationsSection } from "@/components/sections/MedicationsSection";
 import { FollowUpSection } from "@/components/sections/FollowUpSection";
+import { DoctorsSection } from "@/components/sections/DoctorsSection";
 import { ReportPreview } from "@/components/preview/ReportPreview";
 import { cn } from "@/lib/utils";
 import { dischargeSchema, defaultValues, type DischargeData } from "@/lib/schema";
@@ -119,6 +121,15 @@ export default function Home() {
               >
                 <FollowUpSection />
               </FormSection>
+
+              <FormSection
+                step={7}
+                title="Authorised Signatories"
+                description="Three signing doctors & registration numbers"
+                icon={Stamp}
+              >
+                <DoctorsSection />
+              </FormSection>
             </form>
 
             {/* ===== Right: Live Preview ===== */}
@@ -148,7 +159,7 @@ export default function Home() {
 
           <footer className="no-print mt-8 pb-6 text-center text-xs text-muted-foreground">
             VELS Medical College &amp; Hospital · Digital Discharge Summary
-            Generator · Frontend-only demo
+            Generator
           </footer>
         </main>
       </div>

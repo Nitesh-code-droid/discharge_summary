@@ -24,7 +24,6 @@ const TRACKED_FIELDS: (keyof DischargeData)[] = [
   "conditionAtDischarge",
   "dischargeAdvice",
   "followUpInstructions",
-  "doctorName",
 ];
 
 export function ProgressIndicator() {

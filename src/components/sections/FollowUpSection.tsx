@@ -23,20 +23,6 @@ export function FollowUpSection() {
         placeholder="When and where to review, warning signs to report…"
         maxLength={1000}
       />
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-border/70 pt-4">
-        <TextField
-          name="doctorName"
-          label="Consultant / Doctor Name"
-          placeholder="Dr. …"
-          maxLength={50}
-        />
-        <TextField
-          name="doctorDesignation"
-          label="Designation"
-          placeholder="Professor & HOD, Dept. of …"
-          maxLength={60}
-        />
-      </div>
     </div>
   );
 }

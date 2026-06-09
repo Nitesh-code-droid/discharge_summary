@@ -4,68 +4,68 @@
 
 @layer base {
   :root {
-    /* Light theme — clean white + sky blue accents */
+    /* Light theme — clean white + professional black accents */
     --background: 0 0% 100%;
-    --foreground: 222 47% 11%;
+    --foreground: 0 0% 0%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    --card-foreground: 0 0% 0%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
+    --popover-foreground: 0 0% 0%;
 
-    /* Sky blue primary */
-    --primary: 199 89% 48%;
+    /* Professional black primary */
+    --primary: 0 0% 0%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 222 47% 11%;
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 0%;
 
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
 
-    --accent: 199 95% 94%;
-    --accent-foreground: 200 98% 24%;
+    --accent: 0 0% 96%;
+    --accent-foreground: 0 0% 0%;
 
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 199 89% 48%;
+    --border: 0 0% 89%;
+    --input: 0 0% 89%;
+    --ring: 0 0% 0%;
 
     --radius: 0.85rem;
   }
 
   .dark {
-    /* Dark theme — near-black + sky blue glow */
-    --background: 222 47% 5%;
-    --foreground: 210 40% 98%;
+    /* Dark theme — pure black background + white primary */
+    --background: 0 0% 0%;
+    --foreground: 0 0% 98%;
 
-    --card: 222 40% 8%;
-    --card-foreground: 210 40% 98%;
+    --card: 0 0% 3%;
+    --card-foreground: 0 0% 98%;
 
-    --popover: 222 40% 8%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 0 0% 3%;
+    --popover-foreground: 0 0% 98%;
 
-    --primary: 199 89% 52%;
-    --primary-foreground: 222 47% 6%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 0%;
 
-    --secondary: 217 33% 14%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 0 0% 9%;
+    --secondary-foreground: 0 0% 98%;
 
-    --muted: 217 33% 13%;
-    --muted-foreground: 215 20% 65%;
+    --muted: 0 0% 9%;
+    --muted-foreground: 0 0% 64%;
 
-    --accent: 200 80% 16%;
-    --accent-foreground: 199 95% 85%;
+    --accent: 0 0% 9%;
+    --accent-foreground: 0 0% 98%;
 
     --destructive: 0 63% 50%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 217 33% 16%;
-    --input: 217 33% 18%;
-    --ring: 199 89% 52%;
+    --border: 0 0% 12%;
+    --input: 0 0% 13%;
+    --ring: 0 0% 64%;
   }
 }
 
@@ -128,14 +128,14 @@
 
 /* The report sheet renders with print colors regardless of theme */
 .report-sheet {
-  color: #0f172a;
+  color: #000000;
   background: #ffffff;
 }
 .report-sheet .report-muted {
-  color: #475569;
+  color: #4b5563;
 }
 .report-sheet .report-accent {
-  color: #0369a1;
+  color: #000000;
 }
 .report-sheet table {
   border-collapse: collapse;

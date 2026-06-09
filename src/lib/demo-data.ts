@@ -21,6 +21,8 @@ export const demoData: DischargeData = {
     "54-year-old male presented with right upper quadrant pain of 3 days duration, associated with nausea and intermittent fever. On examination, Murphy's sign was positive. No icterus. Vitals stable on admission. Ultrasound abdomen confirmed a thick-walled gallbladder with multiple calculi.",
   investigations:
     "Hb: 13.8 g/dL | TLC: 12,400 /cmm | Platelets: 2.4 lakh | RBS: 108 mg/dL\nLFT: Total Bilirubin 0.9 mg/dL, SGOT 32, SGPT 28, ALP 96\nUSG Abdomen: Distended, thick-walled GB with multiple calculi; CBD normal calibre.\nECG: Within normal limits. Chest X-ray: Clear lung fields.",
+  operativeProcedure:
+    "Laparoscopic Cholecystectomy under general anaesthesia. Four-port technique used. Calot's triangle dissected, cystic artery and duct clipped and divided. Gallbladder dissected off the liver bed and retrieved. Hemostasis confirmed; ports closed.",
   treatmentGiven:
     "IV antibiotics (Ceftriaxone + Metronidazole), IV fluids, analgesics, and antiemetics administered pre- and post-operatively. Pre-anaesthetic evaluation completed and patient optimised for surgery.",
   hospitalCourse:
@@ -55,6 +57,9 @@ export const demoData: DischargeData = {
   reviewDate: "2026-06-11",
   followUpInstructions:
     "Review in Surgery OPD after 7 days for suture removal and wound inspection. Report immediately if there is fever, increasing abdominal pain, vomiting, or discharge from the wound site.",
-  doctorName: "Dr. A. Venkatesan",
-  doctorDesignation: "Professor & Head, Dept. of General Surgery",
+  signingDoctors: [
+    { name: "Dr Sanjay", regNo: "141416" },
+    { name: "Dr Solomon", regNo: "123549" },
+    { name: "Dr ANANDHA KRISHNAN", regNo: "154102" },
+  ],
 };

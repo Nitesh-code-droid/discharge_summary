@@ -55,6 +55,11 @@ export function ReportPreview() {
     (m) => m && (m.name || m.dosage || m.frequency || m.route || m.notes)
   );
 
+  const signingDoctors = (d.signingDoctors ?? []).slice(0, 3);
+  while (signingDoctors.length < 3) {
+    signingDoctors.push({ name: "", regNo: "" });
+  }
+
   return (
     <div
       id="report-print-area"
@@ -65,26 +70,28 @@ export function ReportPreview() {
       <header className="flex items-center gap-4 border-b-2 border-sky-700 pb-3">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/logo.jpg"
+          src="/logo.png"
           alt="VELS Medical College & Hospital logo"
-          width={64}
-          height={64}
-          className="size-16 shrink-0 object-contain"
+          width={112}
+          height={112}
+          className="size-28 shrink-0 object-contain"
         />
-        <div className="flex-1">
+        <div className="flex-1 text-center">
           <h1 className="text-xl font-extrabold tracking-tight text-sky-800">
             VELS Medical College &amp; Hospital
           </h1>
-          <p className="text-[12px] font-semibold uppercase tracking-[0.15em] text-sky-700">
+          <p className="text-[12px] font-bold uppercase tracking-[0.15em] text-sky-700">
             General Surgery Department
           </p>
           <p className="text-[10px] report-muted">
-            Velan Nagar, P.V. Vaithiyalingam Road, Pallavaram, Chennai – 600117
+           Manjankaranai, Uthukottai taluk, Tiruvallur district - 601102
           </p>
           <p className="mt-0.5 text-[12px] font-semibold uppercase tracking-[0.2em] text-sky-700">
             Discharge Summary
           </p>
         </div>
+        {/* Spacer to keep the title block visually centred */}
+        <div className="size-28 shrink-0" aria-hidden />
       </header>
 
       {/* Patient Details Table */}
@@ -106,6 +113,7 @@ export function ReportPreview() {
       {/* Medical Sections */}
       <Block title="Final Diagnosis" value={d.finalDiagnosis} />
       <Block title="Surgical Procedure" value={d.surgicalProcedure} />
+      <Block title="Operative Procedure (if any)" value={d.operativeProcedure} />
       <Block title="Brief History & Findings" value={d.history} />
       <Block title="Investigations" value={d.investigations} />
       <Block title="Treatment Given" value={d.treatmentGiven} />
@@ -166,20 +174,22 @@ export function ReportPreview() {
         <p className="mt-1 whitespace-pre-line">{orDash(d.followUpInstructions)}</p>
       </Block>
 
-      {/* Signature */}
-      <div className="mt-10 flex items-end justify-between">
-        <div className="text-[10px] report-muted">
-          <p>This is a computer-generated discharge summary.</p>
-          <p>Generated on {formatDate(new Date().toISOString())}.</p>
-        </div>
-        <div className="text-center">
-          <div className="h-10 w-48 border-b border-slate-400" />
-          <p className="mt-1 text-[11px] font-semibold">
-            {orDash(d.doctorName)}
-          </p>
-          <p className="text-[9px] report-muted">{orDash(d.doctorDesignation)}</p>
-          <p className="text-[9px] report-muted">Signature &amp; Seal</p>
-        </div>
+      {/* Signatures — three authorised doctors */}
+      <div className="mt-10 grid grid-cols-3 gap-4">
+        {signingDoctors.map((doc, i) => (
+          <div key={i} className="text-center">
+            <div className="h-10 border-b border-slate-400" />
+            <p className="mt-1 text-[11px] font-semibold">{orDash(doc.name)}</p>
+            <p className="text-[9px] report-muted">
+              Reg. No: {orDash(doc.regNo)}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-4 text-[10px] report-muted">
+        <p>This is a computer-generated discharge summary.</p>
+        <p>Generated on {formatDate(new Date().toISOString())}.</p>
       </div>
 
       {/* Emergency Footer */}

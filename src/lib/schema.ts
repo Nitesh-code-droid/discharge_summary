@@ -8,6 +8,11 @@ export const medicationSchema = z.object({
   notes: z.string().default(""),
 });
 
+export const signingDoctorSchema = z.object({
+  name: z.string().default(""),
+  regNo: z.string().default(""),
+});
+
 export const dischargeSchema = z.object({
   // 1. Patient Information
   patientName: z.string().default(""),
@@ -32,6 +37,7 @@ export const dischargeSchema = z.object({
   investigations: z.string().default(""),
 
   // 4. Treatment Details
+  operativeProcedure: z.string().default(""),
   treatmentGiven: z.string().default(""),
   hospitalCourse: z.string().default(""),
   conditionAtDischarge: z.string().default(""),
@@ -44,13 +50,18 @@ export const dischargeSchema = z.object({
   reviewDate: z.string().default(""),
   followUpInstructions: z.string().default(""),
 
-  // Signature
-  doctorName: z.string().default(""),
-  doctorDesignation: z.string().default(""),
+  // 7. Authorised Signatories
+  signingDoctors: z.array(signingDoctorSchema).default([]),
 });
 
 export type Medication = z.infer<typeof medicationSchema>;
+export type SigningDoctor = z.infer<typeof signingDoctorSchema>;
 export type DischargeData = z.infer<typeof dischargeSchema>;
+
+export const emptySigningDoctor: SigningDoctor = {
+  name: "",
+  regNo: "",
+};
 
 export const emptyMedication: Medication = {
   name: "",
@@ -77,6 +88,7 @@ export const defaultValues: DischargeData = {
   surgicalProcedure: "",
   history: "",
   investigations: "",
+  operativeProcedure: "",
   treatmentGiven: "",
   hospitalCourse: "",
   conditionAtDischarge: "",
@@ -84,6 +96,9 @@ export const defaultValues: DischargeData = {
   dischargeAdvice: "",
   reviewDate: "",
   followUpInstructions: "",
-  doctorName: "",
-  doctorDesignation: "",
+  signingDoctors: [
+    { ...emptySigningDoctor },
+    { ...emptySigningDoctor },
+    { ...emptySigningDoctor },
+  ],
 };

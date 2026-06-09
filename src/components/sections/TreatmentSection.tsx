@@ -6,6 +6,13 @@ export function TreatmentSection() {
   return (
     <div className="space-y-4">
       <TextAreaField
+        name="operativeProcedure"
+        label="Operative Procedure (if any)"
+        rows={3}
+        placeholder="Details of the operative procedure, if performed…"
+        maxLength={1200}
+      />
+      <TextAreaField
         name="treatmentGiven"
         label="Treatment Given"
         rows={4}

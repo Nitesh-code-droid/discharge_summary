@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   title: "VELS Discharge Summary Generator",
   description:
     "Digital Discharge Summary Generator for VELS Medical College & Hospital — generate clean, printable A4 discharge reports.",
-  icons: { icon: "/logo.jpg", apple: "/logo.jpg" },
+  icons: { icon: "/logo_Small.jpeg", apple: "/logo_Small.jpeg" },
 };
 
 export default function RootLayout({
